@@ -1,0 +1,249 @@
+<canvas id="scene"></canvas>
+<div id="speedLines"></div>
+<div id="popLayer"></div>
+
+<!-- 加载屏 -->
+<div id="loading">
+  <div class="ldBadge">NEXT-GEN 3D REMASTER</div>
+  <div class="ldTitle">METRO RUSH</div>
+  <div class="ldBar"><i></i></div>
+  <div class="ldSub">正在编译 PBR 光影与城市轨道…</div>
+</div>
+
+<!-- 游戏内 HUD -->
+<div id="hud">
+  <div class="hudTop">
+    <div class="scoreBox">
+      <div class="lblRow">
+        <span class="lbl">SCORE</span>
+        <span id="multBadge">×1</span>
+      </div>
+      <div class="val" id="score">0</div>
+      <div class="sub">
+        <span><b id="dist">0</b> m</span>
+        <span class="spdTag"><span id="speedVal">46</span> km/h</span>
+      </div>
+    </div>
+
+    <div id="bossBar">
+      <div class="bossTopRow">
+        <span id="bossIcon">👹</span>
+        <span id="bossName">Boss 来袭</span>
+        <span class="bossPips" id="bossWaves"></span>
+      </div>
+      <div class="bossSub" id="bossTip">注意闪避！</div>
+    </div>
+
+    <div class="rightCol">
+      <div class="coinBadge"><span class="coinIco">◆</span><span id="coinCount">0</span></div>
+      <div class="btnRow">
+        <button class="iconBtn hqOn" id="btnQuality" title="切换 HDR Bloom 高画质">✨</button>
+        <button class="iconBtn" id="btnMute" title="音效开关">🔊</button>
+        <button class="iconBtn" id="btnPause" title="暂停 (P / Esc)">⏸</button>
+      </div>
+    </div>
+  </div>
+  <div id="powerbar"></div>
+</div>
+
+<!-- 登录面板 -->
+<div class="overlay" id="login">
+  <div class="card loginCard">
+    <div class="logo">地铁狂奔</div>
+    <div class="logoEn">M E T R O &nbsp; R U S H</div>
+
+    <div class="authTabs" id="authTabs">
+      <button class="authTab on" data-tab="signin">账号登录</button>
+      <button class="authTab" data-tab="signup">新用户注册</button>
+    </div>
+
+    <div class="authPane" id="paneSignin">
+      <input class="nameInput" id="siEmail" type="email" placeholder="输入邮箱地址" autocomplete="username" spellcheck="false">
+      <input class="nameInput" id="siPass" type="password" placeholder="输入登录密码" autocomplete="current-password">
+      <button class="bigBtn" id="btnSignin">登 录 云 端</button>
+      <div class="authLinks">
+        <a class="authLink" id="lnkOtp">验证码免密登录</a>
+        <a class="authLink" id="lnkForgot">忘记密码？</a>
+      </div>
+    </div>
+
+    <div class="authPane" id="paneSignup" style="display:none">
+      <input class="nameInput" id="suEmail" type="email" placeholder="输入注册邮箱" autocomplete="username" spellcheck="false">
+      <div class="codeRow">
+        <input class="nameInput codeInput" id="suCode" placeholder="6 位验证码" inputmode="numeric" maxlength="6">
+        <button class="codeBtn" id="btnSendCode">获取验证码</button>
+      </div>
+      <input class="nameInput" id="suPass" type="password" placeholder="设置密码（至少 8 位）" autocomplete="new-password">
+      <button class="bigBtn" id="btnSignup">注 册 并 开 跑</button>
+    </div>
+
+    <div class="authPane" id="paneOtp" style="display:none">
+      <input class="nameInput" id="otpEmail" type="email" placeholder="输入邮箱地址" autocomplete="username" spellcheck="false">
+      <div class="codeRow">
+        <input class="nameInput codeInput" id="otpCode" placeholder="6 位验证码" inputmode="numeric" maxlength="6">
+        <button class="codeBtn" id="btnSendOtp">获取验证码</button>
+      </div>
+      <button class="bigBtn" id="btnOtpLogin">验 证 登 录</button>
+      <div class="authLinks"><a class="authLink" id="lnkBackPwd">← 返回密码登录</a></div>
+    </div>
+
+    <div class="authPane" id="paneForgot" style="display:none">
+      <input class="nameInput" id="fgEmail" type="email" placeholder="注册时使用的邮箱" spellcheck="false">
+      <div class="codeRow">
+        <input class="nameInput codeInput" id="fgCode" placeholder="6 位验证码" inputmode="numeric" maxlength="6">
+        <button class="codeBtn" id="btnSendFg">获取验证码</button>
+      </div>
+      <input class="nameInput" id="fgPass" type="password" placeholder="设置新密码（至少 8 位）" autocomplete="new-password">
+      <button class="bigBtn" id="btnReset">重 置 密 码</button>
+      <div class="authLinks"><a class="authLink" id="lnkBackPwd2">← 返回登录</a></div>
+    </div>
+
+    <div class="authMsg" id="authMsg"></div>
+    <button class="ghostBtn" id="btnGuest">⚡ 免登录直接畅玩（本地存档）</button>
+    <div class="hintLine">登录后自动同步云端成绩，参与全球 TOP 100 排行榜角逐</div>
+  </div>
+</div>
+
+<!-- 首页舞台 -->
+<div class="overlay" id="home">
+  <div class="homeTop">
+    <div class="playerCard">
+      <div class="avatar" id="hAvatar">👨‍🚀</div>
+      <div>
+        <b id="hName">玩家</b>
+        <small>👑 最高 <span id="hBest">0</span><a class="logoutLink" id="lnkRename">✏️改名</a><a class="logoutLink" id="btnLoginOpen" style="display:none">☁️云端登录</a><a class="logoutLink" id="btnLogout" style="display:none">退出</a></small>
+      </div>
+    </div>
+    <div class="homeTopRight">
+      <div class="coinBadge"><span class="coinIco">◆</span><span id="hCoinsTop">0</span></div>
+      <button class="pillBtn shopPill" id="btnShopOpen">🛠️ 强化工坊</button>
+      <button class="pillBtn" id="btnBoard">🏆 全球榜</button>
+      <button class="pillBtn" id="btnHomeQuality" title="画质切换">✨ 高画质</button>
+    </div>
+  </div>
+
+  <div class="heroBrand">
+    <div class="hbTag">PBR · HDR BLOOM · 60FPS</div>
+    <div class="hbTitle">地铁狂奔</div>
+    <div class="hbSub">← → 极速变道 · ↑ 二段空翻 · ↓ 滑铲穿梭 · 擦肩列车赢取额外连击</div>
+  </div>
+
+  <div class="homeBottom">
+    <div class="secHead">
+      <span class="secTitle">选择跑酷角色</span>
+      <span class="secTitle" id="charIdxLabel">1 / 6</span>
+    </div>
+    <div class="charRow">
+      <button class="arrow" id="charPrev" aria-label="上一位">‹</button>
+      <div class="charCard">
+        <div class="charEmoji" id="charEmoji">👨‍🚀</div>
+        <div class="charInfo">
+          <div class="charNameRow">
+            <span class="charName" id="charName">星际宇航员</span>
+            <span class="charTag" id="charTag">Polyfork 3D</span>
+          </div>
+          <div class="charSub" id="charSub">深空探索装甲 · 全景镀膜面罩与维生背包</div>
+        </div>
+      </div>
+      <button class="arrow" id="charNext" aria-label="下一位">›</button>
+    </div>
+    <div class="charDots" id="charDots"></div>
+
+    <div class="secHead">
+      <span class="secTitle">海陆空坐骑</span>
+      <span class="secTitle mountSubTxt" id="mountSub">陆 · 披甲赤兔</span>
+    </div>
+    <div class="mountGrid" id="mountGrid"></div>
+
+    <div class="secTitle">选择主题赛道</div>
+    <div class="sceneRow" id="sceneRow"></div>
+
+    <div class="secTitle">选择挑战模式</div>
+    <div class="modeRow">
+      <button class="modeBtn on" id="modeClassic">🏃 经典无限<span>纯粹竞速 · 冲击高分</span></button>
+      <button class="modeBtn bossMode" id="modeBoss">👹 Boss 挑战<span>四大领主 · 极限闪避</span></button>
+    </div>
+
+    <button class="bigBtn" id="btnPlay">⚡ 开 始 奔 跑</button>
+    <div class="homeFoot">
+      <span>最高 <b id="hBest2">0</b> · 金币 <b id="hCoins">0</b> · 场次 <b id="hRuns">0</b></span>
+      <span class="kbdHint">按 Space 键直接开跑</span>
+    </div>
+  </div>
+</div>
+
+<!-- 道具强化工坊 -->
+<div class="overlay" id="shop">
+  <div class="card shopCard">
+    <div class="logo" style="font-size:26px">🛠️ 道具强化工坊</div>
+    <div class="logoEn">P O W E R - U P &nbsp; W O R K S H O P</div>
+    <div style="margin-top:10px;font-size:13px;color:#cbd5e1;font-weight:700">
+      当前可用金币：<b style="color:var(--gold);font-size:17px" id="shopCoins">0</b> ◆
+    </div>
+    <div class="shopList" id="shopList"></div>
+    <button class="ghostBtn" id="btnShopClose" style="margin-top:14px">返 回 首 页</button>
+  </div>
+</div>
+
+<!-- 结算面板 -->
+<div class="overlay" id="over">
+  <div class="card">
+    <div class="logo" style="font-size:28px">被 抓 住 了</div>
+    <div class="logoEn">G A M E &nbsp; O V E R</div>
+    <div class="newRec" id="newRec">🎉 新纪录！</div>
+    <div class="resultGrid">
+      <div class="resultCell hi"><div class="k">本局得分</div><div class="v" id="finalScore">0</div></div>
+      <div class="resultCell gold"><div class="k">本局金币</div><div class="v" id="finalCoin">0</div></div>
+      <div class="resultCell"><div class="k">历史最高</div><div class="v" id="finalBest">0</div></div>
+    </div>
+    <div id="overRank">🌍 全球排名 第 - 名</div>
+    <button class="bigBtn reviveBtn" id="btnRevive">🪙 复活继续（50 金币）</button>
+    <div class="reviveHint" id="reviveHint"></div>
+    <button class="bigBtn" id="btnRestart">⚡ 再 跑 一 局</button>
+    <div class="btnCol">
+      <button class="ghostBtn" id="btnOverShop">🛠️ 强化道具</button>
+      <button class="ghostBtn" id="btnMenu">返回首页</button>
+    </div>
+  </div>
+</div>
+
+<!-- 暂停面板 -->
+<div class="overlay" id="pause">
+  <div class="card">
+    <div class="pauseT">⏸ 比赛已暂停</div>
+    <div class="pauseS">深呼吸，前方轨道随时待命</div>
+    <button class="bigBtn" id="btnResume">▶ 继续奔跑</button>
+    <div class="btnCol">
+      <button class="ghostBtn" id="btnPauseQuality">✨ 画质: 高</button>
+      <button class="ghostBtn" id="btnPauseMute">🔊 音效: 开</button>
+    </div>
+    <button class="ghostBtn" id="btnPauseHome">返回主菜单</button>
+  </div>
+</div>
+
+<!-- 全球排行榜 -->
+<div class="overlay" id="board">
+  <div class="card boardCard">
+    <div class="logo" style="font-size:25px">🏆 全球排行榜</div>
+    <div class="logoEn">G L O B A L &nbsp; T O P &nbsp; 1 0 0</div>
+    <div class="boardMe" id="boardMe">加载中…</div>
+    <div class="boardList" id="boardList"></div>
+    <button class="ghostBtn" id="btnBoardClose">关 闭</button>
+  </div>
+</div>
+
+<!-- 通用对话弹窗 -->
+<div class="overlay" id="dlg">
+  <div class="card" style="width:min(350px,88vw);padding:22px 20px 18px">
+    <div class="dlgT" id="dlgTitle">修改昵称</div>
+    <div class="dlgS" id="dlgSub"></div>
+    <input class="nameInput dlgInput" id="dlgInput" maxlength="12" placeholder="输入新昵称（≤12字）" autocomplete="off">
+    <div class="dlgBtns">
+      <button class="ghostBtn" id="dlgCancel">取 消</button>
+      <button class="bigBtn" id="dlgOk">确 定</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="flash"></div>
